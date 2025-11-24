@@ -5,9 +5,9 @@ import JobLinkInput from '@/components/JobLinkInput';
 import ResumeUploader from '@/components/ResumeUploader';
 import MatchScore from '@/components/MatchScore';
 import SuggestionList from '@/components/SuggestionList';
-import RichResumePreview from '@/components/RichResumePreview';
 import LoadingFacts from '@/components/LoadingFacts';
 import GeneratedJobSections from '@/components/GeneratedJobSections';
+import Container from '@/components/Container';
 
 export default function Home() {
   const [jobLink, setJobLink] = useState('');
@@ -16,7 +16,6 @@ export default function Home() {
   const [analysis, setAnalysis] = useState(null);
   const [resumeContent, setResumeContent] = useState('');
   const [selectedSuggestionId, setSelectedSuggestionId] = useState(null);
-  const [isDownloading, setIsDownloading] = useState(false);
   const [isGeneratingJob, setIsGeneratingJob] = useState(false);
   const [generatedJobSections, setGeneratedJobSections] = useState([]);
 
@@ -121,48 +120,10 @@ export default function Home() {
     }
   };
 
-  const handleDownload = async () => {
-    if (!resumeContent) return;
-    setIsDownloading(true);
-
-    try {
-      const resumeTextToSend =
-        typeof resumeContent === 'string'
-          ? resumeContent
-          : JSON.stringify(resumeContent);
-
-      const response = await fetch('/api/format', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ resumeText: resumeTextToSend }),
-      });
-
-      if (!response.ok) throw new Error('HTML failed');
-
-      const { htmlContent } = await response.json();
-      const html2pdf = (await import('html2pdf.js')).default;
-
-      await html2pdf()
-        .set({
-          margin: 10,
-          filename: 'tailored_resume.pdf',
-          image: { type: 'jpeg', quality: 0.98 },
-          html2canvas: { scale: 2 },
-          jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
-        })
-        .from(htmlContent)
-        .save();
-    } catch {
-      alert('Download failed.');
-    } finally {
-      setIsDownloading(false);
-    }
-  };
-
   return (
-    <main className="min-h-screen bg-white text-black">
+    <main className="min-h-screen bg-white text-black py-12 md:py-20">
       {!analysis && !isAnalyzing && (
-        <div className="max-w-xl mx-auto pt-20 pb-32">
+        <Container>
           <div className="text-center mb-12">
             <h1 className="text-4xl font-semibold tracking-tight">JobHelm</h1>
             <p className="mt-4 text-sm text-neutral-600">
@@ -170,58 +131,67 @@ export default function Home() {
             </p>
           </div>
 
-          <div className="border p-6 rounded-xl space-y-6">
+          <div className="border border-neutral-200 p-6 rounded-xl space-y-6">
             <JobLinkInput value={jobLink} onChange={setJobLink} />
             <ResumeUploader onFileSelect={setFile} />
 
             {jobLink && file && (
               <button
                 onClick={handleAnalyze}
-                className="w-full border border-black px-4 py-2 rounded-lg text-sm hover:bg-black hover:text-white transition"
+                className="w-full bg-black text-white px-4 py-3 rounded-lg text-sm font-medium hover:bg-neutral-800 transition shadow-sm"
               >
-                Analyze →
+                Analyze Resume →
               </button>
             )}
           </div>
-        </div>
+        </Container>
       )}
 
       {isAnalyzing && <LoadingFacts />}
 
       {analysis && (
-        <div className="p-6 m-12">
-          <div className="space-y-6 p-4 m-4">
-            <MatchScore score={analysis.score} analysisData={analysis} />
+        <Container variant="wide">
+          <div className="space-y-12">
+            <div className="flex justify-between items-center border-b border-neutral-100 pb-6">
+              <h2 className="text-2xl font-semibold">Analysis Results</h2>
+              <button
+                onClick={() => {
+                  setAnalysis(null);
+                  setFile(null);
+                  setJobLink('');
+                  setResumeContent('');
+                }}
+                className="text-sm text-neutral-500 hover:text-black transition"
+              >
+                Start Over
+              </button>
+            </div>
 
-            <SuggestionList
-              suggestions={analysis.suggestions}
-              onUpdate={handleSuggestionUpdate}
-              onConfirm={handleConfirmSuggestion}
-              onSelect={setSelectedSuggestionId}
-              selectedId={selectedSuggestionId}
-              onGenerateJobSection={handleGenerateJobSection}
-              isGenerating={isGeneratingJob}
-              jobDescription={analysis.rawJobDescription}
-              companyValues={analysis.companyValues}
-            />
+            <div className="grid md:grid-cols-3 gap-8">
+              <div className="md:col-span-1">
+                <MatchScore score={analysis.score} analysisData={analysis} />
+              </div>
 
-            {generatedJobSections.length > 0 && (
-              <GeneratedJobSections sections={generatedJobSections} />
-            )}
+              <div className="md:col-span-2 space-y-8">
+                <SuggestionList
+                  suggestions={analysis.suggestions}
+                  onUpdate={handleSuggestionUpdate}
+                  onConfirm={handleConfirmSuggestion}
+                  onSelect={setSelectedSuggestionId}
+                  selectedId={selectedSuggestionId}
+                  onGenerateJobSection={handleGenerateJobSection}
+                  isGenerating={isGeneratingJob}
+                  jobDescription={analysis.rawJobDescription}
+                  companyValues={analysis.companyValues}
+                />
 
-            <button
-              onClick={() => {
-                setAnalysis(null);
-                setFile(null);
-                setJobLink('');
-                setResumeContent('');
-              }}
-              className="text-xs underline text-neutral-500"
-            >
-              Reset
-            </button>
+                {generatedJobSections.length > 0 && (
+                  <GeneratedJobSections sections={generatedJobSections} />
+                )}
+              </div>
+            </div>
           </div>
-        </div>
+        </Container>
       )}
     </main>
   );

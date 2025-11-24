@@ -2,66 +2,54 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
+import Container from '@/components/Container';
 
 export default function InterviewPrep() {
     const [activeTab, setActiveTab] = useState('guide');
 
     const tabs = [
-        { id: 'guide', label: 'Prep Guide', icon: '📚' },
-        { id: 'company', label: 'Company Research', icon: '🏢' },
-        { id: 'questions', label: 'Interview Questions', icon: '❓' },
-        { id: 'mock', label: 'Mock Interview', icon: '🎤' },
+        { id: 'guide', label: 'Prep Guide' },
+        { id: 'company', label: 'Company Research' },
+        { id: 'questions', label: 'Questions' },
+        { id: 'mock', label: 'Mock Interview' },
     ];
 
     return (
-        <main className="min-h-screen bg-slate-50 font-sans text-slate-900">
-            {/* Header */}
-            <div className="bg-white border-b border-slate-200 sticky top-0 z-20">
-                <div className="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
-                    <div className="flex items-center gap-4">
-                        <Link href="/" className="text-slate-500 hover:text-blue-600 transition-colors flex items-center gap-2 text-sm font-medium">
-                            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" /></svg>
-                            Back to Home
-                        </Link>
-                        <div className="h-6 w-px bg-slate-200"></div>
-                        <h1 className="text-xl font-bold text-slate-900">Interview Prep</h1>
-                    </div>
+        <main className="min-h-screen bg-white text-black py-12">
+            <Container variant="wide">
+                {/* Header */}
+                <div className="mb-12">
+                    <Link href="/" className="text-sm text-neutral-500 hover:text-black transition mb-6 inline-block">
+                        ← Back to Home
+                    </Link>
+                    <h1 className="text-3xl font-semibold tracking-tight">Interview Prep</h1>
+                    <p className="text-neutral-600 mt-2">Master your interview with AI-driven insights.</p>
                 </div>
 
                 {/* Tabs */}
-                <div className="max-w-6xl mx-auto px-6">
-                    <div className="flex space-x-8 overflow-x-auto no-scrollbar">
-                        {tabs.map(tab => (
-                            <button
-                                key={tab.id}
-                                onClick={() => setActiveTab(tab.id)}
-                                className={`py-4 px-1 border-b-2 font-medium text-sm whitespace-nowrap transition-all ${activeTab === tab.id
-                                        ? 'border-blue-600 text-blue-600'
-                                        : 'border-transparent text-slate-500 hover:text-slate-700 hover:border-slate-300'
-                                    }`}
-                            >
-                                <span className="mr-2 text-lg">{tab.icon}</span>
-                                {tab.label}
-                            </button>
-                        ))}
-                    </div>
+                <div className="flex border-b border-neutral-200 mb-8 overflow-x-auto no-scrollbar">
+                    {tabs.map(tab => (
+                        <button
+                            key={tab.id}
+                            onClick={() => setActiveTab(tab.id)}
+                            className={`py-3 px-4 text-sm font-medium border-b-2 transition-colors whitespace-nowrap ${activeTab === tab.id
+                                ? 'border-black text-black'
+                                : 'border-transparent text-neutral-500 hover:text-black'
+                                }`}
+                        >
+                            {tab.label}
+                        </button>
+                    ))}
                 </div>
-            </div>
 
-            {/* Content Area */}
-            <div className="max-w-5xl mx-auto px-6 py-12">
-                <div className="bg-white rounded-3xl shadow-sm border border-slate-100 p-8 min-h-[60vh]">
+                {/* Content Area */}
+                <div className="min-h-[50vh]">
                     {activeTab === 'guide' && <PrepGuide />}
                     {activeTab === 'company' && <CompanyResearch />}
                     {activeTab === 'questions' && <InterviewQuestions />}
                     {activeTab === 'mock' && <MockInterview />}
                 </div>
-
-                {/* Request Human Prep */}
-                <div className="mt-12">
-                    <RequestHumanPrep />
-                </div>
-            </div>
+            </Container>
         </main>
     );
 }
@@ -70,52 +58,39 @@ export default function InterviewPrep() {
 function PrepGuide() {
     return (
         <div className="space-y-8 animate-fadeIn">
-            <div className="text-center max-w-2xl mx-auto mb-12">
-                <h2 className="text-3xl font-bold text-slate-900 mb-4">Your Interview Game Plan</h2>
-                <p className="text-slate-600">Everything you need to know to ace the interview, tailored to the job description.</p>
-            </div>
-
             <div className="grid md:grid-cols-2 gap-6">
-                <div className="bg-blue-50/50 border border-blue-100 rounded-2xl p-6 hover:bg-blue-50 transition-colors">
-                    <h3 className="text-xl font-bold text-blue-900 mb-4 flex items-center gap-2">
-                        <span>🎯</span> General Tips
-                    </h3>
-                    <ul className="space-y-3 text-slate-700">
+                <div className="border border-neutral-200 rounded-xl p-6">
+                    <h3 className="font-semibold text-lg mb-4">General Tips</h3>
+                    <ul className="space-y-3 text-sm text-neutral-600">
                         <li className="flex items-start gap-2">
-                            <span className="text-blue-500 mt-1">•</span>
-                            Research the company thoroughly before the interview
+                            <span>•</span> Research the company thoroughly
                         </li>
                         <li className="flex items-start gap-2">
-                            <span className="text-blue-500 mt-1">•</span>
-                            Prepare specific examples using the STAR method
+                            <span>•</span> Prepare specific examples (STAR method)
                         </li>
                         <li className="flex items-start gap-2">
-                            <span className="text-blue-500 mt-1">•</span>
-                            Practice common interview questions out loud
+                            <span>•</span> Practice answers out loud
                         </li>
                         <li className="flex items-start gap-2">
-                            <span className="text-blue-500 mt-1">•</span>
-                            Prepare thoughtful questions to ask the interviewer
+                            <span>•</span> Prepare questions for the interviewer
                         </li>
                     </ul>
                 </div>
 
-                <div className="bg-emerald-50/50 border border-emerald-100 rounded-2xl p-6 hover:bg-emerald-50 transition-colors">
-                    <h3 className="text-xl font-bold text-emerald-900 mb-4 flex items-center gap-2">
-                        <span>📖</span> Topics to Master
-                    </h3>
+                <div className="border border-neutral-200 rounded-xl p-6">
+                    <h3 className="font-semibold text-lg mb-4">Key Topics</h3>
                     <div className="space-y-4">
                         <div>
-                            <h4 className="font-semibold text-slate-900 mb-1">Technical Skills</h4>
-                            <p className="text-sm text-slate-600">Review key technologies mentioned in the job posting</p>
+                            <h4 className="font-medium text-sm text-black">Technical Skills</h4>
+                            <p className="text-xs text-neutral-500 mt-1">Review technologies in the job post</p>
                         </div>
                         <div>
-                            <h4 className="font-semibold text-slate-900 mb-1">Behavioral Competencies</h4>
-                            <p className="text-sm text-slate-600">Prepare examples demonstrating leadership & teamwork</p>
+                            <h4 className="font-medium text-sm text-black">Behavioral</h4>
+                            <p className="text-xs text-neutral-500 mt-1">Prepare leadership & teamwork examples</p>
                         </div>
                         <div>
-                            <h4 className="font-semibold text-slate-900 mb-1">Company Culture</h4>
-                            <p className="text-sm text-slate-600">Research company values and work environment</p>
+                            <h4 className="font-medium text-sm text-black">Culture</h4>
+                            <p className="text-xs text-neutral-500 mt-1">Understand company values</p>
                         </div>
                     </div>
                 </div>
@@ -128,41 +103,23 @@ function PrepGuide() {
 function CompanyResearch() {
     return (
         <div className="space-y-8 animate-fadeIn">
-            <div className="text-center max-w-2xl mx-auto mb-12">
-                <h2 className="text-3xl font-bold text-slate-900 mb-4">Company Intelligence</h2>
-                <p className="text-slate-600">Deep dive into what the company does and what people are saying.</p>
-            </div>
-
-            <div className="bg-slate-50 rounded-2xl p-8 border border-slate-100">
-                <h3 className="text-xl font-bold text-slate-900 mb-4">🏢 Company Overview</h3>
-                <p className="text-slate-600 mb-6 leading-relaxed">
-                    Learn about the company's mission, products, and culture. We automatically extract this from the job description and web research to give you a head start.
+            <div className="border border-neutral-200 rounded-xl p-6">
+                <h3 className="font-semibold text-lg mb-2">Company Overview</h3>
+                <p className="text-sm text-neutral-600 mb-4">
+                    Insights extracted from the job description and web research.
                 </p>
-                <div className="bg-white p-4 rounded-xl border border-slate-200 text-sm text-slate-500 italic flex items-center gap-2">
-                    <span className="text-xl">ℹ️</span>
+                <div className="bg-neutral-50 p-4 rounded-lg text-sm text-neutral-500 italic">
                     Company information will appear here based on the job link provided.
                 </div>
             </div>
 
             <div className="grid md:grid-cols-3 gap-6">
-                <div className="bg-orange-50 rounded-2xl p-6 border border-orange-100">
-                    <h4 className="font-bold text-orange-900 mb-2 flex items-center gap-2">
-                        <span>💬</span> Reddit
-                    </h4>
-                    <p className="text-sm text-slate-600">Community insights and candid employee experiences.</p>
-                </div>
-                <div className="bg-blue-50 rounded-2xl p-6 border border-blue-100">
-                    <h4 className="font-bold text-blue-900 mb-2 flex items-center gap-2">
-                        <span>⭐</span> Glassdoor
-                    </h4>
-                    <p className="text-sm text-slate-600">Employee ratings, salary data, and interview reviews.</p>
-                </div>
-                <div className="bg-indigo-50 rounded-2xl p-6 border border-indigo-100">
-                    <h4 className="font-bold text-indigo-900 mb-2 flex items-center gap-2">
-                        <span>👔</span> LinkedIn
-                    </h4>
-                    <p className="text-sm text-slate-600">Professional network updates and company news.</p>
-                </div>
+                {['Reddit', 'Glassdoor', 'LinkedIn'].map((source) => (
+                    <div key={source} className="border border-neutral-200 rounded-xl p-6 hover:border-neutral-300 transition">
+                        <h4 className="font-medium text-black mb-2">{source}</h4>
+                        <p className="text-xs text-neutral-500">View community insights and data.</p>
+                    </div>
+                ))}
             </div>
         </div>
     );
@@ -172,43 +129,33 @@ function CompanyResearch() {
 function InterviewQuestions() {
     const sampleQuestions = [
         { category: 'Technical', question: 'Describe your experience with [specific technology]' },
-        { category: 'Behavioral', question: 'Tell me about a time you overcame a significant challenge' },
-        { category: 'Culture Fit', question: 'Why do you want to work for our company?' },
+        { category: 'Behavioral', question: 'Tell me about a time you overcame a challenge' },
+        { category: 'Culture', question: 'Why do you want to work here?' },
     ];
 
     return (
         <div className="space-y-8 animate-fadeIn">
-            <div className="text-center max-w-2xl mx-auto mb-12">
-                <h2 className="text-3xl font-bold text-slate-900 mb-4">Question Bank</h2>
-                <p className="text-slate-600">Practice with real questions asked in previous interviews.</p>
-            </div>
-
             <div className="grid md:grid-cols-2 gap-8">
                 <div className="space-y-4">
-                    <h3 className="text-xl font-bold text-slate-900 mb-4">Common Questions</h3>
+                    <h3 className="font-semibold text-lg">Common Questions</h3>
                     {sampleQuestions.map((q, idx) => (
-                        <div key={idx} className="bg-slate-50 p-6 rounded-2xl border border-slate-100 hover:border-blue-200 transition-colors">
-                            <span className="inline-block bg-white border border-slate-200 text-slate-600 text-xs font-bold px-2 py-1 rounded mb-3">
+                        <div key={idx} className="border border-neutral-200 p-4 rounded-xl">
+                            <span className="text-[10px] uppercase tracking-wider font-bold text-neutral-400 block mb-2">
                                 {q.category}
                             </span>
-                            <p className="text-slate-800 font-medium">{q.question}</p>
+                            <p className="text-sm font-medium text-black">{q.question}</p>
                         </div>
                     ))}
                 </div>
 
-                <div className="bg-slate-900 text-white rounded-3xl p-8 relative overflow-hidden">
-                    <div className="relative z-10">
-                        <h3 className="text-xl font-bold mb-4 text-white">💻 Coding Challenges</h3>
-                        <p className="text-slate-300 mb-6">
-                            For technical roles, we aggregate relevant LeetCode problems tailored to this company.
-                        </p>
-                        <div className="bg-white/10 backdrop-blur-sm rounded-xl p-4 border border-white/20">
-                            <p className="text-sm text-slate-300 italic">LeetCode questions will appear here.</p>
-                        </div>
+                <div className="bg-black text-white rounded-xl p-6">
+                    <h3 className="font-semibold text-lg mb-2">Coding Challenges</h3>
+                    <p className="text-neutral-400 text-sm mb-6">
+                        Relevant LeetCode problems for technical roles.
+                    </p>
+                    <div className="bg-white/10 p-4 rounded-lg border border-white/10">
+                        <p className="text-sm text-neutral-300 italic">LeetCode questions will appear here.</p>
                     </div>
-                    {/* Decorative background */}
-                    <div className="absolute top-0 right-0 -mt-10 -mr-10 w-40 h-40 bg-blue-500 rounded-full blur-3xl opacity-20"></div>
-                    <div className="absolute bottom-0 left-0 -mb-10 -ml-10 w-40 h-40 bg-purple-500 rounded-full blur-3xl opacity-20"></div>
                 </div>
             </div>
         </div>
@@ -222,107 +169,51 @@ function MockInterview() {
     return (
         <div className="animate-fadeIn h-full flex flex-col">
             {!isStarted ? (
-                <div className="text-center py-12 max-w-2xl mx-auto">
-                    <div className="text-6xl mb-6">🎤</div>
-                    <h2 className="text-3xl font-bold text-slate-900 mb-4">Ready to Practice?</h2>
-                    <p className="text-slate-600 mb-8 text-lg">
-                        Simulate a real interview experience. Our AI will ask you questions based on the job description and provide instant feedback on your answers.
+                <div className="text-center py-12 border border-dashed border-neutral-200 rounded-xl">
+                    <h2 className="text-2xl font-semibold mb-2">Practice Mode</h2>
+                    <p className="text-neutral-600 mb-6 text-sm max-w-md mx-auto">
+                        Simulate a real interview. AI will ask questions and provide feedback.
                     </p>
                     <button
                         onClick={() => setIsStarted(true)}
-                        className="bg-blue-600 text-white px-8 py-4 rounded-2xl font-bold text-lg hover:bg-blue-700 transition-all shadow-lg shadow-blue-600/20 hover:shadow-blue-600/30 hover:-translate-y-1"
+                        className="bg-black text-white px-6 py-2.5 rounded-lg text-sm font-medium hover:bg-neutral-800 transition"
                     >
-                        Start Mock Interview
+                        Start Session
                     </button>
                 </div>
             ) : (
-                <div className="flex flex-col h-full">
-                    <div className="flex justify-between items-center mb-8">
-                        <span className="text-sm font-bold text-slate-400 uppercase tracking-wider">Question 1 of 5</span>
+                <div className="flex flex-col h-full space-y-6">
+                    <div className="flex justify-between items-center">
+                        <span className="text-xs font-bold text-neutral-400 uppercase tracking-wider">Question 1 of 5</span>
                         <button
                             onClick={() => setIsStarted(false)}
-                            className="text-slate-400 hover:text-red-500 text-sm font-medium transition-colors"
+                            className="text-xs text-neutral-500 hover:text-red-600 transition"
                         >
                             End Session
                         </button>
                     </div>
 
-                    <div className="bg-slate-50 p-8 rounded-3xl mb-6 border border-slate-100">
-                        <p className="text-xl md:text-2xl font-medium text-slate-800 leading-relaxed">
+                    <div className="bg-neutral-50 p-6 rounded-xl border border-neutral-200">
+                        <p className="text-lg font-medium text-black">
                             "Tell me about a challenging project you worked on and how you handled it."
                         </p>
                     </div>
 
                     <textarea
-                        className="w-full flex-1 p-6 bg-white border-2 border-slate-100 rounded-2xl focus:ring-4 focus:ring-blue-50 focus:border-blue-500 transition-all resize-none text-lg text-slate-700 placeholder:text-slate-300 mb-6"
+                        className="w-full p-4 border border-neutral-200 rounded-xl focus:ring-1 focus:ring-black focus:border-black transition-all resize-none text-sm min-h-[150px]"
                         placeholder="Type your answer here..."
                     />
 
-                    <div className="flex justify-between items-center">
-                        <button className="text-slate-400 hover:text-slate-600 font-medium px-4 py-2">
-                            Skip Question
+                    <div className="flex justify-end gap-3">
+                        <button className="text-neutral-500 hover:text-black text-sm font-medium px-4 py-2">
+                            Skip
                         </button>
-                        <button className="bg-blue-600 text-white px-8 py-3 rounded-xl font-bold hover:bg-blue-700 transition-colors shadow-lg shadow-blue-600/20">
+                        <button className="bg-black text-white px-6 py-2 rounded-lg text-sm font-medium hover:bg-neutral-800 transition">
                             Submit Answer
                         </button>
                     </div>
                 </div>
             )}
-        </div>
-    );
-}
-
-// Request Human Prep Component
-function RequestHumanPrep() {
-    return (
-        <div className="bg-gradient-to-br from-purple-600 to-indigo-700 rounded-3xl p-8 md:p-12 text-white relative overflow-hidden">
-            <div className="relative z-10 grid md:grid-cols-2 gap-12 items-center">
-                <div>
-                    <h2 className="text-3xl font-bold mb-4">Need a Human Touch?</h2>
-                    <p className="text-purple-100 mb-8 text-lg leading-relaxed">
-                        Sometimes you just need to talk to a real person. Request a 1-on-1 session with an industry expert to polish your interview skills.
-                    </p>
-                    <div className="flex items-center gap-4 text-purple-200 text-sm">
-                        <span className="flex items-center gap-2">
-                            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" /></svg>
-                            Expert Feedback
-                        </span>
-                        <span className="flex items-center gap-2">
-                            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" /></svg>
-                            Mock Interviews
-                        </span>
-                    </div>
-                </div>
-
-                <form className="bg-white/10 backdrop-blur-md p-6 rounded-2xl border border-white/20 space-y-4">
-                    <div className="grid grid-cols-2 gap-4">
-                        <input
-                            type="text"
-                            placeholder="Name"
-                            className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-xl text-white placeholder:text-white/50 focus:outline-none focus:bg-white/20 transition-colors"
-                        />
-                        <input
-                            type="email"
-                            placeholder="Email"
-                            className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-xl text-white placeholder:text-white/50 focus:outline-none focus:bg-white/20 transition-colors"
-                        />
-                    </div>
-                    <textarea
-                        placeholder="What do you want to focus on?"
-                        className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-xl text-white placeholder:text-white/50 focus:outline-none focus:bg-white/20 transition-colors h-24 resize-none"
-                    />
-                    <button
-                        type="submit"
-                        className="w-full bg-white text-purple-700 font-bold py-3 rounded-xl hover:bg-purple-50 transition-colors"
-                    >
-                        Request Session
-                    </button>
-                </form>
-            </div>
-
-            {/* Decorative circles */}
-            <div className="absolute top-0 right-0 -mt-20 -mr-20 w-80 h-80 bg-purple-500 rounded-full blur-3xl opacity-30"></div>
-            <div className="absolute bottom-0 left-0 -mb-20 -ml-20 w-80 h-80 bg-indigo-500 rounded-full blur-3xl opacity-30"></div>
         </div>
     );
 }
